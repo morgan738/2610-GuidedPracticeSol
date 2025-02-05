@@ -31,18 +31,15 @@ const quotes = undefined; // TODO
 
 // === Components ===
 /**
+ * A single card with a quote and its author
  * @param {Quote} quote
- * @returns {HTMLElement} a `<figure>` representing the quote
  */
 function QuoteCard(quote) {
   // TODO
 }
 
-/**
- * @param {Quote[]} quotes
- * @returns {HTMLElement} an `<article>` with all quotes transformed into QuoteCards
- */
-function QuoteCards(quotes) {
+/** An article of many QuoteCards */
+function QuoteCards() {
   // TODO
 }
 
