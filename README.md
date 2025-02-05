@@ -31,6 +31,6 @@ Designate a new person to be the Driver before continuing to the next section.
      <figcaption>Author of the quote</figcaption>
    </figure>
    ```
-4. Complete the `QuoteCards` component, which takes an array of quote objects as input. It should return an `article` element with the class `quotes`. The article should contain each quote mapped to a `QuoteCard` as its children.
+4. Complete the `QuoteCards` component. It should return an `article` element with the class `quotes`. The article should contain each quote in state mapped to a `QuoteCard` as its children.
 
 You should now have a web application that renders a list of randomly generates quotes!
