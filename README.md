@@ -18,19 +18,22 @@ One of your friends recently got a smart mirror, so as a weekend project, you de
 >
 > Use `Math.floor` and `Math.random` to generate a random index with which to access the array.
 
-2. Use `makeQuote` to initialize the `quotes` state variable to be an array of `NUM_QUOTES` random quote objects. Use the console to confirm that `quotes` is initialized correctly.
+2. The state variable named `quotes` is currently `undefined`. Change the code so
+   that `quotes` is an array of objects, where each object is created by calling
+   the `makeQuote` function. The number of objects in the array should be `NUM_QUOTES`.
+3. Use the console to confirm that `quotes` is initialized correctly.
 
 Designate a new person to be the Driver before continuing to the next section.
 
 ## Create components
 
-3. Complete the `QuoteCard` component. It takes a quote object as input and should return an HTML element with the following structure. The text content of the element should represent the input quote.
+4. Complete the `QuoteCard` component. It takes a quote object as input and should return an HTML element with the following structure. The text content of the element should represent the input quote.
    ```html
    <figure class="quote">
      <blockquote>Sentence of the quote</blockquote>
      <figcaption>Author of the quote</figcaption>
    </figure>
    ```
-4. Complete the `QuoteCards` component. It should return an `article` element with the class `quotes`. The article should contain each quote in state mapped to a `QuoteCard` as its children.
+5. Complete the `QuoteCards` component. It should return an `article` element with the class `quotes`. The article should contain each quote in state mapped to a `QuoteCard` as its children.
 
 You should now have a web application that renders a list of randomly generates quotes!
