@@ -5,6 +5,13 @@
  */
 
 // === Constants ===
+/*
+ * **Constants**, denoted by SCREAMING_SNAKE_CASE, are values that do not change
+ * during the lifetime of an application. Examples include:
+ *  - application settings and configuration
+ *  - math constants
+ */
+
 const NUM_QUOTES = 20;
 const SENTENCES = [
   "The journey of a thousand miles begins with one step.",
@@ -22,6 +29,11 @@ const AUTHORS = [
 ];
 
 // === State ===
+/*
+ * **State** refers to data that _might_ change or update during the liftetime
+ * of an application. Different HTML is rendered based on the current state.
+ */
+
 /** @returns {Quote} a quote with a random sentence and random author */
 function makeQuote() {
   // TODO
@@ -30,6 +42,11 @@ function makeQuote() {
 const quotes = undefined; // TODO
 
 // === Components ===
+/*
+ * **Components** are functions that return HTML elements, often based on state.
+ * They are the main building blocks of a web application.
+ */
+
 /**
  * A single card with a quote and its author
  * @param {Quote} quote
@@ -44,6 +61,12 @@ function QuoteCards() {
 }
 
 // === Render ===
+/*
+ * **Rendering** is when we _call_ the component functions. Even though we
+ * are building and creating elements in JS, users will not see them until
+ * the components are **mounted** onto an existing element in the document.
+ */
+
 function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
