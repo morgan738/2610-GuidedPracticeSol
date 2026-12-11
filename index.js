@@ -20,13 +20,7 @@ const SENTENCES = [
   "Success is not a destination; it's a well-planned detour.",
   "Don't chase dreams; walk beside them and let them guide you.",
 ];
-const AUTHORS = [
-  "Isabel Chang",
-  "Clara Wyndham",
-  "Agnes Woods",
-  "Jasper Brown",
-  "Samuel Kumar",
-];
+const AUTHORS = ["Isabel Chang", "Clara Wyndham", "Agnes Woods", "Jasper Brown", "Samuel Kumar"];
 
 // === State ===
 /*
@@ -36,10 +30,19 @@ const AUTHORS = [
 
 /** @returns {Quote} a quote with a random sentence and random author */
 function makeQuote() {
-  // TODO
+  const sentenceIdx = Math.floor(Math.random() * SENTENCES.length);
+  const authorIdx = Math.floor(Math.random() * AUTHORS.length);
+  const quote = {
+    sentence: SENTENCES[sentenceIdx],
+    author: AUTHORS[authorIdx],
+  };
+  return quote;
 }
 
-const quotes = undefined; // TODO
+const quotes = [];
+for (let i = 0; i < NUM_QUOTES; i++) {
+  quotes.push(makeQuote());
+}
 
 // === Components ===
 /*
@@ -52,12 +55,26 @@ const quotes = undefined; // TODO
  * @param {Quote} quote
  */
 function QuoteCard(quote) {
-  // TODO
+  const card = document.createElement("figure");
+  card.classList.add("quote");
+  card.innerHTML = `
+    <blockquote>${quote.sentence}</blockquote>
+    <figcaption>${quote.author}</figcaption>
+  `;
+  return card;
 }
 
 /** An article of many QuoteCards */
 function QuoteCards() {
-  // TODO
+  const cards = document.createElement("article");
+  cards.classList.add("quotes");
+
+  const allQuotes = quotes.map(QuoteCard);
+
+  cards.replaceChildren(...allQuotes);
+  //...allQuotes --> allQuotes[0], allquotes[1], allquotes[2].... allQuotes[n]
+
+  return cards;
 }
 
 // === Render ===
@@ -71,8 +88,8 @@ function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
     <h1>Inspirational Quotes</h1>
-    <QuoteCards></QuoteCards>
+    <article></article>
   `;
-  $app.querySelector("QuoteCards").replaceWith(QuoteCards(quotes));
+  $app.querySelector("article").replaceWith(QuoteCards(quotes));
 }
 render();
